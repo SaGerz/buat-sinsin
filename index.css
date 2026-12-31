@@ -42,3 +42,4 @@ figure.muncul{opacity:1;translate:0 0;scale:1}
 .kotak{background:var(--paper);border-radius:20px;padding:28px 24px;width:100%;max-width:320px;animation:pop .35s ease-out}
 .kotak span{font-size:3rem}
 @keyframes pop{from{opacity:0;transform:scale(.7)}}
+#hitung{font-size:1.8rem;color:var(--rose)}

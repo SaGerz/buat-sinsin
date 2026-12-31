@@ -156,3 +156,25 @@ $("surat").onsubmit = async e => {
   teksLoading.innerHTML = teksAsli;
   btn.disabled = false;
 };
+
+// amplop dikunci sampai 1 Januari 2027 jam 00.00 WIB
+const BUKA = new Date("2027-01-01T00:00:00+07:00").getTime();
+const bukaAmplop = $("env").onclick;
+
+$("env").onclick = () => {
+  if (location.search !== "?buka" && Date.now() < BUKA) return popup("🤭", "Sabarrr sayang, tunggu 1 Januari bukanya!");  bukaAmplop();
+};
+
+function hitungMundur() {
+  const sisa = Math.ceil((BUKA - Date.now()) / 1000);
+  if (sisa <= 0) {
+    $("hitung").textContent = "Udah bisa dibuka sayang! 🎉";
+    return;
+  }
+  const jam = Math.floor(sisa / 3600);
+  const menit = Math.floor(sisa / 60) % 60;
+  const detik = sisa % 60;
+  $("hitung").textContent = `${jam} jam ${menit} menit ${detik} detik lagi`;
+  setTimeout(hitungMundur, 1000);
+}
+hitungMundur();

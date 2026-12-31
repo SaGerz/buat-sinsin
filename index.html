@@ -129,14 +129,28 @@
     <section style="padding:96px 0 120px">
     <p>Semoga kamu sehat, mimpimu pelan-pelan kejadian, dan kita tetap saling bareng yaa sayang. Tuhan Yesus berkati kamu selalu!🫶</p>
     <h2 style="margin:40px 0 8px">Masih mau sama aku di 2027?</h2>
-    <button class="btn jawab" data-emot="🥺,😢,💧">Aku pikir dulu yaa</button>
-    <button class="btn jawab" data-emot="💗,🌸,✨">Mau banget</button>
+    <button class="btn jawab" data-emot="🥺,😢,💧" data-pesan="Sepertinya belum bisa ya sayang 😢">Seperti nya belum</button>
+    <button class="btn jawab" data-emot="💗,🌸,✨" data-pesan="Mauuu banget sayang, kita usahakan bersama yaa sayangg 💗">Mau banget Sayang!</button>
+
+    <form id="surat">
+      <p>Sayang mau nulis surat khusus buat ku gaa? Tulis di sini ya kalo mau sayang 💌</p>
+      <textarea name="message" rows="5" required placeholder="Tulis apa aja..."></textarea>
+      <button class="btn">Kirim</button>
+    </form>
 </section>
 
-<div id="loading" hidden>
+  <div id="loading" hidden>
     <span>💌</span>
     <p>Lagi ngirim jawaban ke si Samuel pemarah...<br>Nanti pencet kirim di WA yaa sayanggg!</p>
-    </div>
+  </div>
+
+  <div id="popup" hidden>
+      <div class="kotak">
+        <span></span>
+        <p></p>
+        <button class="btn">Okey sayang</button>
+      </div>
+  </div>
 </main>
 
 <button class="btn" id="skip" hidden>Mau langsung baca semua</button>

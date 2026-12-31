@@ -101,7 +101,7 @@ document.querySelectorAll(".jawab").forEach(btn => {
   btn.onclick = () => {
     hujan(btn.dataset.emot.split(","));
     $("loading").hidden = false;
-    const pesan = encodeURIComponent(btn.textContent);
+    const pesan = encodeURIComponent(btn.dataset.pesan);
     setTimeout(() => {
       location.href = `https://wa.me/${NOMOR}?text=${pesan}`;
       setTimeout(() => $("loading").hidden = true, 1000);
@@ -119,3 +119,40 @@ const pengamat = new IntersectionObserver(entries => {
 }, { threshold: 0.25 });
 
 document.querySelectorAll("figure").forEach(f => pengamat.observe(f));
+
+function popup(emot, teks) {
+  $("popup").querySelector("span").textContent = emot;
+  $("popup").querySelector("p").textContent = teks;
+  $("popup").hidden = false;
+}
+$("popup").querySelector("button").onclick = () => $("popup").hidden = true;
+
+$("surat").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector("button");
+  const teksLoading = $("loading").querySelector("p");
+  const teksAsli = teksLoading.innerHTML;
+
+  const data = new FormData(form);
+  data.append("access_key", "d8c78ec5-b4f7-4f19-8b5e-6e41b5e632be");
+  data.append("subject", "Balasan surat dari Sin Sin 💌");
+
+  btn.disabled = true;
+  teksLoading.textContent = "Lagi nganterin pesan kamu ke Samuel...";
+  $("loading").hidden = false;
+
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+    const hasil = await res.json();
+    if (!hasil.success) throw new Error();
+    form.reset();
+    popup("💗", "Yeay, pesan kamu udah terkirim ke Sayangmuu a.k.a samuel😋!");
+  } catch {
+    popup("🥺", "Yah, belum kekirim. Coba lagi ya.");
+  }
+
+  $("loading").hidden = true;
+  teksLoading.innerHTML = teksAsli;
+  btn.disabled = false;
+};

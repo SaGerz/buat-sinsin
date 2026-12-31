@@ -108,3 +108,14 @@ document.querySelectorAll(".jawab").forEach(btn => {
     }, 2500);
   };
 });
+
+// foto muncul satu-satu pas di-scroll
+const pengamat = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("muncul");
+    pengamat.unobserve(e.target);
+  });
+}, { threshold: 0.25 });
+
+document.querySelectorAll("figure").forEach(f => pengamat.observe(f));

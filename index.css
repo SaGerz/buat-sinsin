@@ -33,3 +33,5 @@ figcaption{font:500 1.4rem/1.3 Caveat,cursive;padding-top:12px}
 #loading span{font-size:3rem;animation:denyut .8s ease-in-out infinite alternate}
 @keyframes denyut{to{transform:scale(1.25)}}
 #skip{position:fixed;left:16px;bottom:16px;margin:0;padding:10px 18px;z-index:4}
+figure{opacity:0;translate:0 40px;scale:.95;transition:opacity .8s,translate .8s,scale .8s}
+figure.muncul{opacity:1;translate:0 0;scale:1}
